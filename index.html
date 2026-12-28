@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vanishing Voltammogram</title>
+<style>
+:root{--bg:#eef3f2;--card:#fff;--text:#10201e;--sub:#526663;--line:#c9d8d5;--acc:#00695e;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a19;--card:#172523;--text:#e6f0ee;--sub:#9bb0ad;--line:#2c413e;--acc:#4cc9b6;--on:#08201c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 Georgia,serif}
+main{max-width:640px;margin:auto;padding:32px 18px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px;color:var(--acc)}
+h2{font-size:1.2rem;margin:32px 0 8px}
+img{max-width:100%;border:1px solid var(--line);border-radius:10px}
+.btn,button,input{font:inherit;border-radius:8px;border:1px solid var(--acc);padding:10px 14px}
+.btn,button{display:inline-block;background:var(--acc);color:var(--on);text-decoration:none;cursor:pointer}
+input{width:100%;box-sizing:border-box;background:var(--card);color:var(--text);margin-bottom:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px}
+small{color:var(--sub)}
+</style></head><body><main>
+<h1>The Vanishing Voltammogram</h1>
+<p>A confidential draft from the NIT Electrochemistry Group has leaked, and the professor’s own copy is lost. All you have is a social media post and one leaked page. Find the full draft and who uploaded it.</p>
+<p><small>Medium difficulty, about 30 minutes. Everything here is fictional.</small></p>
+<h2>Evidence 1: the post</h2>
+<img src="chirp_post_kv_electrodes.png" alt="Chirp post by Kavya V., @kv_electrodes, 14 March 2026: Pb2+ detection limit down to 0.8 µM. Page 3 of the draft shared; the full paper is on the lab preprint mirror.">
+<h2>Evidence 2: the leaked page</h2>
+<p>Download the original file and examine it closely.</p>
+<a class="btn" href="leaked_page3.pdf" download>Download leaked page</a>
+<h2>Submit your flag</h2>
+<p>Format: <code>CICADA{uploaderusername_RECORDID}</code>, with matching capitals.</p>
+<form id="f"><label for="a">Your flag</label><input id="a" autocomplete="off" spellcheck="false"><button>Check flag</button></form>
+<p id="r" role="status"></p>
+<h2>Hints</h2>
+<details><summary>Hint 1</summary>A document can hold more information than the page you see.</details>
+<details><summary>Hint 2</summary>Look at the file’s properties. Two fields each hold a string of letters and digits, labelled 1/2 and 2/2.</details>
+<details><summary>Hint 3</summary>Join the two parts with no space and decode them as Base64. Add https:// to the front of the result. Then match the exact source file name from the PDF’s Title, not just the paper’s title.</details>
+<p><small>No spoilers in the comments, please.</small></p>
+</main>
+<script>
+var H="60fb82d66e2a4e4927672da0813f866edac982429adf5a5492d0b970dd4cdecf";
+document.getElementById("f").addEventListener("submit",async function(e){
+e.preventDefault();var r=document.getElementById("r");
+try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("a").value.trim()));
+var h=Array.from(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("");
+r.textContent=h===H?"Correct. You found the leaked draft.":"Not yet. Check the format and capitals, then try again."}
+catch(err){r.textContent="This browser cannot check the flag here. Open the page from its https link."}
+});
+</script></body></html>
