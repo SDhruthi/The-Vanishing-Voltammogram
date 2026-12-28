@@ -25,7 +25,7 @@ small{color:var(--sub)}
 <p>Download the original file and examine it closely.</p>
 <a class="btn" href="leaked_page3.pdf" download>Download leaked page</a>
 <h2>Submit your flag</h2>
-<p>Format: <code>CICADA{uploaderusername_RECORDID}</code>, with matching capitals.</p>
+<p>Format: <code>VOLT{uploaderusername_RECORDID}</code>, with matching capitals.</p>
 <form id="f"><label for="a">Your flag</label><input id="a" autocomplete="off" spellcheck="false"><button>Check flag</button></form>
 <p id="r" role="status"></p>
 <h2>Hints</h2>
@@ -35,7 +35,7 @@ small{color:var(--sub)}
 <p><small>No spoilers in the comments, please.</small></p>
 </main>
 <script>
-var H="60fb82d66e2a4e4927672da0813f866edac982429adf5a5492d0b970dd4cdecf";
+var H="b54749f2855faea5c490e0b837df1fd0ecf6596c432b87c27afa63e2f8152d2b";
 document.getElementById("f").addEventListener("submit",async function(e){
 e.preventDefault();var r=document.getElementById("r");
 try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(document.getElementById("a").value.trim()));
